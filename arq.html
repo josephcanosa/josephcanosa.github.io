@@ -3,11 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="googlebot" content="noindex, nofollow">
     <title>Comunicación para Estudios de Arquitectura - José Carmuega</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+    <style>
+        .arc-destello {
+            display: inline-block;
+            color: #9A7B4F;
+            font-size: 11px;
+            margin-right: 6px;
+            opacity: 0.8;
+            transition: transform 0.35s ease, opacity 0.35s ease, text-shadow 0.35s ease;
+        }
+
+        .arc-enlace-valores:hover .arc-destello {
+            opacity: 1;
+            transform: scale(1.25) rotate(25deg);
+            text-shadow: 0 0 8px rgba(196, 158, 98, 0.55);
+        }
+    </style>
 </head>
 <body>
 <div class="jc-page jc-scrollable">
@@ -114,7 +132,7 @@
         </p>
 
         <p style="margin: 0 0 40px 0;">
-          A lo largo de estos años edité, acompañé y colaboré con la comunicación de cientos de arquitectos, desde la edición de sus trabajos hasta su presentación en medios de comunicación.
+          A lo largo de estos años edité, acompañé y colaboré con la comunicación de cientos de arquitectos, desde la edición de sus trabajos hasta su publicación en medios de comunicación.
         </p>
 
         <!-- SECCIÓN: TEXTOS & ARTÍCULOS RECIENTES -->
@@ -181,6 +199,16 @@
           </p>
           <a href="https://wa.me/5491158534321" target="_blank" rel="noopener" style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; color: #1C1C1C; text-decoration: underline; text-underline-offset: 4px;">
             Escribime directamente por WhatsApp →
+          </a>
+        </div>
+
+        <!-- ACCESO DISCRETO A VALORES DE REFERENCIA -->
+        <div style="margin-top: 40px; padding-top: 24px; border-top: 1px dotted rgba(28, 28, 28, 0.24);">
+          <p style="margin: 0 0 12px 0; font-size: 15.5px; line-height: 1.58; color: #55534E;">
+            Seguramente antes de conversar, las primeras dudas tienen que ver con algunos precios y valores. En la siguiente página puede revisar algunos valores de referencia para quitar las primeras dudas. Igualmente, aconsejo conversar.
+          </p>
+          <a href="grilla.html" class="arc-enlace-valores" style="font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #1C1C1C; text-decoration: underline; text-underline-offset: 4px;">
+            <span class="arc-destello" aria-hidden="true">✦</span>Valores de referencia
           </a>
         </div>
 
