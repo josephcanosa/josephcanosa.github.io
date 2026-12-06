@@ -18,8 +18,10 @@
       --texto: #353431;
       --cota: #76736C;
       --naranja: #B85D3B;
+      --naranja-claro: #DF8663;
       --linea: rgba(26, 26, 25, 0.14);
       --linea-fuerte: rgba(26, 26, 25, 0.28);
+      --oscuro-cierre: #2B2D2C;
     }
 
     * {
@@ -127,9 +129,9 @@
     }
 
     .right-body {
-      max-width: 410px;
+      max-width: 420px;
       margin: auto 0;
-      padding: 36px 0;
+      padding: 32px 0;
     }
 
     .eyebrow {
@@ -155,7 +157,7 @@
       font-weight: 400;
       line-height: 1.68;
       color: var(--texto);
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .intro-text strong {
@@ -165,11 +167,11 @@
 
     .pillars {
       border-top: 1px solid var(--linea);
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .pillar-row {
-      padding: 13px 0;
+      padding: 12px 0;
       border-bottom: 1px solid var(--linea);
     }
 
@@ -197,21 +199,22 @@
     .pillar-desc {
       font-size: 12.5px;
       font-weight: 400;
-      line-height: 1.58;
+      line-height: 1.56;
       color: var(--texto);
       padding-left: 24px;
     }
 
     .editorial-note {
       font-size: 12.5px;
-      line-height: 1.62;
+      line-height: 1.6;
       color: var(--cota);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .quiet-links {
-      padding-top: 16px;
+      padding-top: 14px;
       border-top: 1px dotted var(--linea-fuerte);
+      margin-bottom: 22px;
     }
 
     .wa-direct-link {
@@ -226,6 +229,58 @@
 
     .wa-direct-link:hover {
       color: var(--naranja);
+    }
+
+    /* COLOFÓN / RECORRIDO Y NOTAS (PC) */
+    .colophon-block {
+      padding-top: 16px;
+      border-top: 1px solid var(--linea);
+    }
+
+    .colophon-text {
+      font-size: 11.5px;
+      line-height: 1.62;
+      color: var(--cota);
+      margin-bottom: 8px;
+    }
+
+    .colophon-text em {
+      font-style: italic;
+    }
+
+    .colophon-lead {
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--texto);
+      margin-bottom: 10px;
+    }
+
+    .notes-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .notes-list a {
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--tinta);
+      text-decoration: underline;
+      text-decoration-color: var(--linea-fuerte);
+      text-underline-offset: 3px;
+      transition: color 0.18s ease, text-decoration-color 0.18s ease;
+    }
+
+    .notes-list a:hover {
+      color: var(--naranja);
+      text-decoration-color: var(--naranja);
+    }
+
+    .notes-list a span.arrow {
+      color: var(--naranja);
+      margin-left: 3px;
     }
 
     .right-footer {
@@ -265,6 +320,7 @@
       color: var(--naranja);
     }
 
+    /* ADAPTACIÓN PARA PANTALLAS MEDIANAS Y CELULARES */
     @media (max-width: 960px) {
       .split-layout {
         grid-template-columns: 1fr;
@@ -292,12 +348,72 @@
 
       .split-right {
         min-height: auto;
-        padding: 36px 22px 32px;
+        padding: 36px 0 0;
+      }
+
+      .right-header {
+        margin: 0 22px;
       }
 
       .right-body {
         max-width: 100%;
-        padding: 28px 0;
+        padding: 28px 22px 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .quiet-links {
+        margin-bottom: 24px;
+      }
+
+      .right-footer {
+        margin: 0 22px;
+        padding-bottom: 24px;
+      }
+
+      /* BLOQUE OSCURO DE CIERRE ABAJO DE TODO EN CELULAR */
+      .colophon-block {
+        order: 99;
+        width: 100vw;
+        margin-left: -22px;
+        margin-right: -22px;
+        margin-top: 8px;
+        padding: 30px 24px 36px;
+        background-color: var(--oscuro-cierre);
+        border-top: none;
+      }
+
+      .colophon-text {
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 12px;
+        line-height: 1.66;
+        margin-bottom: 12px;
+      }
+
+      .colophon-lead {
+        color: #FFFFFF;
+        font-size: 12px;
+        font-weight: 500;
+        margin-bottom: 12px;
+      }
+
+      .notes-list {
+        gap: 9px;
+      }
+
+      .notes-list a {
+        color: #FFFFFF;
+        font-size: 12px;
+        text-decoration-color: rgba(255, 255, 255, 0.35);
+      }
+
+      .notes-list a:hover {
+        color: var(--naranja-claro);
+        text-decoration-color: var(--naranja-claro);
+      }
+
+      .notes-list a span.arrow {
+        color: var(--naranja-claro);
       }
     }
   </style>
@@ -391,6 +507,33 @@
             WhatsApp: +54 9 11 5853-4321
           </a>
         </nav>
+
+        <!-- RECORRIDO Y SELECCIÓN DE NOTAS -->
+        <section class="colophon-block" aria-label="Recorrido editorial y notas">
+          <p class="colophon-text">
+            A lo largo de los años me vinculé, desde la edición, con cientos de arquitectos. Ese recorrido comenzó gracias a mi padre, el Arq. Daniel Roberto Carmuega, en <em>Vivienda</em> —la revista fundada por mi abuelo Roberto—, continuó junto al urbanista Guillermo Tella y me llevó a redacciones como <em>Clarín Arquitectura</em> y a trabajar con referentes de la comunicación de autor como Alejandro Torchio.
+          </p>
+          <p class="colophon-lead">
+            Aquí, una selección de notas que ayudan a presentar mi mirada:
+          </p>
+          <ul class="notes-list">
+            <li>
+              <a href="https://www.perfil.com/noticias/opinion/17-millones-de-personas-viven-en-menos-del-1-del-territorio-nacional.phtml" target="_blank" rel="noopener">
+                Opinión en diario Perfil<span class="arrow">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.mdzol.com/sociedad/2026/5/23/las-pequenas-casas-ucranianas-que-transforman-tradicion-rural-diseno-moderno-1955345.html" target="_blank" rel="noopener">
+                Casas Ucranianas (MDZ)<span class="arrow">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.mdzol.com/mundo/2026/2/18/el-bumeran-groenlandia-un-lugar-encuentro-el-artico-1934142.html" target="_blank" rel="noopener">
+                Un lugar de encuentro en el Ártico (MDZ)<span class="arrow">↗</span>
+              </a>
+            </li>
+          </ul>
+        </section>
       </main>
 
       <footer class="right-footer">
