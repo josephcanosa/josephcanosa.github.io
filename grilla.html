@@ -66,7 +66,7 @@
 
     .split-left::after {
       content: "";
-      position: inset;
+      position: absolute;
       inset: 0;
       background: linear-gradient(
         180deg,
@@ -257,10 +257,6 @@
     .quiet-links {
       padding-top: 14px;
       border-top: 1px dotted var(--linea-fuerte);
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
     }
 
     .wa-direct-link {
@@ -274,20 +270,6 @@
     }
 
     .wa-direct-link:hover {
-      color: var(--naranja);
-    }
-
-    .ig-inline-link {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--tinta);
-      text-decoration: none;
-      transition: color 0.18s ease;
-    }
-
-    .ig-inline-link:hover {
       color: var(--naranja);
     }
 
@@ -305,7 +287,6 @@
     .footer-left-group {
       display: flex;
       align-items: center;
-      gap: 14px;
       font-size: 10.5px;
       font-weight: 600;
       letter-spacing: 0.1em;
@@ -445,15 +426,11 @@
           <a href="https://wa.me/5491158534321" target="_blank" rel="noopener" class="wa-direct-link">
             WhatsApp: +54 9 11 5853-4321
           </a>
-          <a href="https://instagram.com/carmuegajose" target="_blank" rel="noopener" class="ig-inline-link">
-            @carmuegajose ↗
-          </a>
         </nav>
       </main>
 
       <footer class="right-footer">
         <div class="footer-left-group">
-          <a href="/arq" style="color: var(--naranja);">Arquitectura</a>
           <a href="https://instagram.com/carmuegajose" target="_blank" rel="noopener">@carmuegajose ↗</a>
         </div>
         <div class="footer-right-group">
