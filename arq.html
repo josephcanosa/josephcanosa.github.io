@@ -215,10 +215,6 @@
       padding-top: 14px;
       border-top: 1px dotted var(--linea-fuerte);
       margin-bottom: 22px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 16px;
     }
 
     .wa-direct-link {
@@ -233,19 +229,6 @@
 
     .wa-direct-link:hover {
       color: var(--naranja);
-    }
-
-    .rates-link {
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      color: var(--naranja);
-      text-decoration: none;
-      transition: color 0.18s ease;
-    }
-
-    .rates-link:hover {
-      color: var(--tinta);
     }
 
     /* COLOFÓN / RECORRIDO Y NOTAS (PC) */
@@ -298,6 +281,26 @@
     .notes-list a span.arrow {
       color: var(--naranja);
       margin-left: 3px;
+    }
+
+    /* BLOQUE SEPARADO: VALORES DE REFERENCIA (DESPUÉS DE NOTAS, ANTES DEL FOOTER) */
+    .rates-block-link {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px dotted var(--linea-fuerte);
+    }
+
+    .rates-link {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--naranja);
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .rates-link:hover {
+      color: var(--tinta);
     }
 
     .right-footer {
@@ -388,14 +391,14 @@
         padding-bottom: 24px;
       }
 
-      /* BLOQUE OSCURO DE CIERRE ABAJO DE TODO EN CELULAR */
+      /* BLOQUE OSCURO DE CIERRE ABAJO EN CELULAR */
       .colophon-block {
-        order: 99;
+        order: 98;
         width: 100vw;
         margin-left: -22px;
         margin-right: -22px;
         margin-top: 8px;
-        padding: 30px 24px 36px;
+        padding: 30px 24px 34px;
         background-color: var(--oscuro-cierre);
         border-top: none;
       }
@@ -431,6 +434,14 @@
 
       .notes-list a span.arrow {
         color: var(--naranja-claro);
+      }
+
+      /* BLOQUE DE VALORES DE REFERENCIA EN CELULAR: DESPUÉS DE NOTAS, ANTES DEL FOOTER */
+      .rates-block-link {
+        order: 99;
+        margin-top: 0;
+        padding: 18px 0 20px;
+        border-top: none;
       }
     }
   </style>
@@ -519,11 +530,10 @@
           Los tres espacios funcionan como un mismo sistema editorial. Cada proyecto se trabaja de manera directa, a medida y sin intermediarios.
         </p>
 
-        <nav class="quiet-links" aria-label="Contacto y valores de referencia">
+        <nav class="quiet-links" aria-label="Contacto">
           <a href="https://wa.me/5491158534321" target="_blank" rel="noopener" class="wa-direct-link">
             WhatsApp: +54 9 11 5853-4321
           </a>
-          <a href="grilla" class="rates-link">Ver valores de referencia →</a>
         </nav>
 
         <!-- RECORRIDO Y SELECCIÓN DE NOTAS -->
@@ -552,6 +562,11 @@
             </li>
           </ul>
         </section>
+
+        <!-- VALORES DE REFERENCIA -->
+        <div class="rates-block-link">
+          <a href="grilla" class="rates-link">Ver valores de referencia →</a>
+        </div>
       </main>
 
       <footer class="right-footer">
