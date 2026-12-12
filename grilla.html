@@ -12,7 +12,6 @@
   <style>
     :root {
       --papel: #F2EFE9;
-      --tarjeta: #FAF9F5;
       --blanco: #FFFFFF;
       --tinta: #1A1A19;
       --texto: #353431;
@@ -44,10 +43,10 @@
       width: 100%;
     }
 
-    /* MITAD IZQUIERDA: FOTO CON ENCUADRE Y TONO EDITORIAL */
+    /* MITAD IZQUIERDA: FOTO CON ENCUADRE CERRADO Y VELO SUTIL */
     .split-left {
       position: relative;
-      background-color: #2B2D2C;
+      background-color: #262523;
       overflow: hidden;
       min-height: 100vh;
     }
@@ -58,45 +57,24 @@
       width: 100%;
       height: 100vh;
       object-fit: cover;
-      object-position: right center;
-      filter: contrast(1.06) brightness(0.92) saturate(0.88);
+      object-position: 28% 42%;
+      transform: scale(1.24);
+      transform-origin: 28% 42%;
+      filter: contrast(1.08) brightness(0.86) sepia(0.14);
       display: block;
     }
 
-    /* RECTÁNGULO PUENTE CON BORDE DESPEGADO Y SELLO */
-    .bridge-card {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 10;
-      width: 244px;
-      background-color: var(--tarjeta);
-      padding: 22px 22px 24px;
-      border: 1px solid var(--linea-fuerte);
-      outline: 1px solid var(--blanco);
-      outline-offset: 7px;
-      box-shadow: 0 18px 44px rgba(18, 18, 17, 0.12);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 14px;
-    }
-
-    .bridge-stamp {
-      width: 64px;
-      height: 64px;
-      flex-shrink: 0;
-      color: var(--tinta);
-    }
-
-    .bridge-title {
-      font-size: 15.5px;
-      font-weight: 700;
-      line-height: 1.3;
-      letter-spacing: -0.02em;
-      color: var(--tinta);
+    .split-left::after {
+      content: "";
+      position: inset;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(26, 26, 25, 0.14) 0%,
+        rgba(26, 26, 25, 0.04) 50%,
+        rgba(26, 26, 25, 0.22) 100%
+      );
+      pointer-events: none;
     }
 
     /* MITAD DERECHA: EDITORIAL MINIMALISTA */
@@ -105,7 +83,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 36px clamp(28px, 5vw, 64px) 36px clamp(44px, 11vw, 165px);
+      padding: 36px clamp(28px, 5vw, 64px);
       min-height: 100vh;
     }
 
@@ -134,8 +112,9 @@
     }
 
     .right-body {
-      max-width: 420px;
-      margin: auto 0;
+      max-width: 440px;
+      width: 100%;
+      margin: auto;
       padding: 32px 0;
     }
 
@@ -279,9 +258,9 @@
       padding-top: 14px;
       border-top: 1px dotted var(--linea-fuerte);
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 16px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
     }
 
     .wa-direct-link {
@@ -298,41 +277,68 @@
       color: var(--naranja);
     }
 
+    .ig-inline-link {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--tinta);
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .ig-inline-link:hover {
+      color: var(--naranja);
+    }
+
+    /* PIE INFERIOR: ARROBA A LA IZQUIERDA, ENLACES CHICOS EN GRIS A LA DERECHA */
     .right-footer {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
+      flex-wrap: wrap;
       padding-top: 14px;
       border-top: 1px solid var(--linea);
+    }
+
+    .footer-left-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
       font-size: 10.5px;
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
     }
 
-    .right-footer a.footer-link {
+    .footer-left-group a {
       color: var(--tinta);
       text-decoration: none;
       transition: color 0.18s ease;
     }
 
-    .right-footer a.footer-link:hover {
+    .footer-left-group a:hover {
       color: var(--naranja);
     }
 
-    .home-glyph {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12px;
-      line-height: 1;
+    .footer-right-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 10.5px;
+      font-weight: 400;
+      color: var(--cota);
+    }
+
+    .footer-right-group a {
       color: var(--cota);
       text-decoration: none;
-      padding: 2px 4px;
       transition: color 0.18s ease;
     }
 
-    .home-glyph:hover {
-      color: var(--naranja);
+    .footer-right-group a:hover {
+      color: var(--tinta);
     }
 
     /* ADAPTACIÓN PARA CELULARES */
@@ -342,33 +348,25 @@
       }
 
       .split-left {
-        min-height: 46vh;
-        height: 46vh;
+        min-height: 36vh;
+        height: 36vh;
       }
 
       .split-left img {
         position: relative;
         height: 100%;
-      }
-
-      .bridge-card {
-        position: relative;
-        top: auto;
-        left: auto;
-        transform: none;
-        width: calc(100% - 44px);
-        max-width: 320px;
-        margin: -52px auto 0;
+        object-position: 35% 45%;
+        transform: scale(1.18);
       }
 
       .split-right {
         min-height: auto;
-        padding: 32px 22px 28px;
+        padding: 28px 22px 28px;
       }
 
       .right-body {
         max-width: 100%;
-        padding: 26px 0 24px;
+        padding: 24px 0 22px;
       }
 
       .rate-top {
@@ -383,37 +381,14 @@
 
     <!-- 50% IZQUIERDA: FOTO -->
     <div class="split-left">
-      <img src="ventana.jpg" alt="Detalle arquitectónico sobre muro" />
+      <img src="ventana.jpg" alt="Detalle de ventana con marco sobre muro" />
     </div>
-
-    <!-- RECTÁNGULO PUENTE CON BORDE DESPEGADO Y SELLO -->
-    <aside class="bridge-card" aria-label="Identidad editorial">
-      <svg class="bridge-stamp" viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1.5" />
-        <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2" />
-        <defs>
-          <path id="stampCircle" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
-        </defs>
-        <text font-size="7.4" font-weight="700" letter-spacing="1.7" fill="currentColor">
-          <textPath href="#stampCircle" startOffset="0%">
-            COMUNICACIÓN DE AUTOR · ARQUITECTURA ·
-          </textPath>
-        </text>
-        <text x="50" y="53" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1" fill="#B85D3B">
-          JC
-        </text>
-      </svg>
-
-      <div class="bridge-title">
-        Criterio editorial y alcance claro antes de empezar.
-      </div>
-    </aside>
 
     <!-- 50% DERECHA: VALORES DE REFERENCIA -->
     <div class="split-right">
       <header class="right-header">
         <span>José Carmuega</span>
-        <a href="/arq" class="back-arq">← Arquitectura</a>
+        <a href="/arq" class="back-arq">Arquitectura</a>
       </header>
 
       <main class="right-body">
@@ -423,7 +398,7 @@
         </h1>
 
         <p class="intro-text">
-          Esta página reúne referencias iniciales para dimensionar el trabajo. Las cuentas, los dominios y los materiales producidos pertenecen siempre al estudio.
+          Esta página reúne referencias iniciales para dimensionar el trabajo. Las cuentas, dominios y los materiales producidos pertenecen siempre a su estudio.
         </p>
 
         <div class="rates-block">
@@ -470,13 +445,22 @@
           <a href="https://wa.me/5491158534321" target="_blank" rel="noopener" class="wa-direct-link">
             WhatsApp: +54 9 11 5853-4321
           </a>
+          <a href="https://instagram.com/carmuegajose" target="_blank" rel="noopener" class="ig-inline-link">
+            @carmuegajose ↗
+          </a>
         </nav>
       </main>
 
       <footer class="right-footer">
-        <a href="/arq" class="footer-link">Arquitectura</a>
-        <a href="https://instagram.com/carmuegajose" target="_blank" rel="noopener" class="footer-link">@carmuegajose ↗</a>
-        <a href="index.html" class="home-glyph" title="Inicio" aria-label="Ir al inicio">⌂</a>
+        <div class="footer-left-group">
+          <a href="/arq" style="color: var(--naranja);">Arquitectura</a>
+          <a href="https://instagram.com/carmuegajose" target="_blank" rel="noopener">@carmuegajose ↗</a>
+        </div>
+        <div class="footer-right-group">
+          <a href="/arq">volver a página anterior</a>
+          <span>·</span>
+          <a href="index.html">volver al home</a>
+        </div>
       </footer>
     </div>
 
