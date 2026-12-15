@@ -131,7 +131,7 @@
       font-weight: 400;
       line-height: 1.68;
       color: var(--texto);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .prose-block p {
@@ -140,21 +140,6 @@
 
     .prose-block p:last-child {
       margin-bottom: 0;
-    }
-
-    .section-block {
-      padding-top: 20px;
-      border-top: 1px solid var(--linea);
-      margin-bottom: 22px;
-    }
-
-    .section-kicker {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--cota);
-      margin-bottom: 12px;
     }
 
     .clean-list {
@@ -183,6 +168,42 @@
     .clean-list strong {
       color: var(--tinta);
       font-weight: 600;
+    }
+
+    .culture-note {
+      font-size: 12.8px;
+      line-height: 1.62;
+      color: var(--texto);
+      margin-top: 16px;
+    }
+
+    .dots-divider {
+      text-align: center;
+      font-size: 13px;
+      letter-spacing: 0.35em;
+      color: var(--cota);
+      margin: 22px 0 20px;
+      user-select: none;
+    }
+
+    .section-block {
+      padding-top: 20px;
+      border-top: 1px solid var(--linea);
+      margin-bottom: 22px;
+    }
+
+    .section-block--method {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .section-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cota);
+      margin-bottom: 12px;
     }
 
     .editorial-note {
@@ -250,7 +271,7 @@
     .footer-right-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       font-size: 10.5px;
       font-weight: 400;
       color: var(--cota);
@@ -259,7 +280,6 @@
     .footer-right-group a {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
       color: var(--cota);
       text-decoration: none;
       transition: color 0.18s ease;
@@ -331,8 +351,20 @@
           </p>
         </div>
 
-        <div class="section-block">
-          <div class="section-kicker">Cómo trabajamos</div>
+        <ul class="clean-list">
+          <li><strong>Gestión y actualización de web e Instagram:</strong> manejo y actualización de la web, gestión del Instagram y presencia digital integral.</li>
+          <li><strong>Ordenamiento general:</strong> unificar criterios, mensajes y canales para que todo tenga coherencia y orden.</li>
+          <li><strong>Ordenamiento del equipo interno:</strong> organizar y acompañar a voluntarios y colaboradores en su trabajo cotidiano.</li>
+        </ul>
+
+        <p class="culture-note">
+          Entender la cultura propia de cada parroquia, congregación, fundación, institución o colegio es la base desde la que trabajo, cuidando siempre su historia y sus tiempos.
+        </p>
+
+        <div class="dots-divider" aria-hidden="true">···</div>
+
+        <div class="section-block section-block--method">
+          <div class="section-kicker">Método</div>
           <p class="editorial-note" style="margin-top: 0;">
             El primer paso es siempre conocernos y escuchar. A partir de una conversación personal, realizamos un diagnóstico sereno de los canales actuales, dialogamos sobre las necesidades reales de la institución, planificamos un esquema sostenible y acompañamos su ejecución cotidiana.
           </p>
@@ -376,12 +408,9 @@
           <span>Ciudad de Buenos Aires</span>
         </div>
         <div class="footer-right-group">
-          <a href="index.html" aria-label="Ir al inicio">
-            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M2 7.5L8 2.5L14 7.5V13.5H10.2V9.8H5.8V13.5H2V7.5Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" />
-            </svg>
-            <span>josecarmuega.com</span>
-          </a>
+          <a href="https://instagram.com/jose.carmuega" target="_blank" rel="noopener">@jose.carmuega</a>
+          <span>·</span>
+          <a href="index.html">josecarmuega.com</a>
         </div>
       </footer>
     </div>
