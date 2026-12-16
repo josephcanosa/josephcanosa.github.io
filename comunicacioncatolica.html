@@ -33,6 +33,7 @@
       color: var(--tinta);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     .split-layout {
@@ -291,22 +292,28 @@
 
     @media (max-width: 960px) {
       .split-layout {
-        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
+        min-height: auto;
       }
 
       .split-left {
-        min-height: 46vh;
-        height: 46vh;
+        position: relative;
+        width: 100%;
+        min-height: 0;
+        height: 280px;
+        flex-shrink: 0;
         background-color: var(--papel);
+        border-bottom: 1px solid var(--linea);
       }
 
       .split-left img {
-        position: relative;
-        width: auto;
-        max-width: 100%;
+        position: static;
+        width: 100%;
         height: 100%;
-        margin: 0 auto;
-        object-fit: contain;
+        max-width: 100%;
+        margin: 0;
+        object-fit: cover;
         object-position: center center;
         filter: contrast(1.04) brightness(0.94);
       }
@@ -316,13 +323,42 @@
       }
 
       .split-right {
+        width: 100%;
         min-height: auto;
-        padding: 28px 22px 28px;
+        flex: 1 0 auto;
+        padding: 24px 20px 28px;
+      }
+
+      .right-header {
+        flex-wrap: wrap;
+        gap: 6px 12px;
+        font-size: 10px;
+        letter-spacing: 0.11em;
       }
 
       .right-body {
         max-width: 100%;
-        padding: 24px 0 22px;
+        margin: 0;
+        padding: 22px 0 20px;
+      }
+
+      .lead-title {
+        font-size: 19px;
+      }
+
+      .prose-block,
+      .clean-list li,
+      .culture-note,
+      .editorial-note,
+      .contact-lead {
+        overflow-wrap: break-word;
+        word-break: normal;
+      }
+
+      .right-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
       }
     }
   </style>
@@ -354,11 +390,11 @@
         <ul class="clean-list">
           <li><strong>Gestión y actualización de web e Instagram:</strong> manejo y actualización de la web, gestión del Instagram y presencia digital integral.</li>
           <li><strong>Ordenamiento general:</strong> unificar criterios, mensajes y canales para que todo tenga coherencia y orden.</li>
-          <li><strong>Ordenamiento del equipo interno:</strong> organizar y acompañar a voluntarios y colaboradores en sus tareas en comunicación.</li>
+          <li><strong>Ordenamiento del equipo interno:</strong> organizar y acompañar a voluntarios y colaboradores en su trabajo cotidiano.</li>
         </ul>
 
         <p class="culture-note">
-          Entender la cultura propia de cada parroquia, congregación, fundación, institución o colegio es la base desde la que trabajo, cuidando siempre su identidad, su historia y sus tiempos.
+          Entender la cultura propia de cada parroquia, congregación, fundación, institución o colegio es la base desde la que trabajo, cuidando siempre su historia y sus tiempos.
         </p>
 
         <div class="dots-divider" aria-hidden="true">···</div>
