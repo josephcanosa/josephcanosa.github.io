@@ -5,20 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
-  <title>José Carmuega · Comunicación Católica</title>
+  <title>José Carmuega — Comunicación Católica</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --papel: #F2EFE9;
-      --blanco: #FFFFFF;
-      --tinta: #1A1A19;
-      --texto: #353431;
-      --cota: #76736C;
-      --naranja: #B85D3B;
-      --linea: rgba(26, 26, 25, 0.14);
-      --linea-fuerte: rgba(26, 26, 25, 0.28);
+      --bg: #FFFFFF;
+      --ink: #111111;
+      --ink-secondary: #4A4A48;
+      --ink-muted: #8A8A86;
+      --hairline: #E6E6E3;
+      --hairline-strong: #111111;
+      --accent: #8E5B3A;
     }
 
     * {
@@ -27,406 +26,565 @@
       padding: 0;
     }
 
-    html, body {
-      min-height: 100%;
-      background-color: var(--papel);
-      color: var(--tinta);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 400;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    .split-layout {
-      position: relative;
+    .gallery {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 5vw, 72px);
+    }
+
+    /* Cada sala funciona como una composición autónoma */
+    .room {
+      padding: clamp(56px, 10vw, 136px) 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .room:last-of-type {
+      border-bottom: none;
+    }
+
+    .room-meta {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      min-height: 100vh;
-      width: 100%;
+      grid-template-columns: 72px 1fr auto;
+      align-items: baseline;
+      gap: 16px;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: clamp(28px, 5vw, 56px);
     }
 
-    .split-left {
-      position: relative;
-      background-color: #262523;
-      overflow: hidden;
-      min-height: 100vh;
+    .room-num {
+      color: var(--ink);
     }
 
-    .split-left img {
-      position: sticky;
-      top: 0;
-      width: 100%;
-      height: 100vh;
-      object-fit: cover;
-      object-position: center center;
-      filter: contrast(1.04) brightness(0.92);
+    .room-note {
+      font-style: italic;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      color: var(--ink-muted);
+    }
+
+    /* Microanimaciones sutiles */
+    .stagger {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stagger.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sala 01: Apertura tipográfica */
+    .room--opening {
+      padding-top: clamp(44px, 8vw, 96px);
+    }
+
+    .opening-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .opening-title {
+      grid-column: 1 / 8;
+      font-size: clamp(32px, 5.2vw, 66px);
+      font-weight: 400;
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .opening-aside {
+      grid-column: 9 / 13;
+      border-left: 1px solid var(--hairline);
+      padding-left: 24px;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--ink-secondary);
+    }
+
+    .opening-aside p + p {
+      margin-top: 14px;
+    }
+
+    /* Sala 02: Sentido */
+    .statement-layout {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 32px;
+    }
+
+    .statement-lead {
+      grid-column: 1 / 6;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(28px, 3.5vw, 42px);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.18;
+      color: var(--ink);
+    }
+
+    .statement-body {
+      grid-column: 7 / 12;
+      font-size: 14.5px;
+      line-height: 1.78;
+      color: var(--ink-secondary);
+    }
+
+    /* Sala 03: Cómo trabajo */
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--hairline);
+      border-left: 1px solid var(--hairline);
+    }
+
+    .practice-cell {
+      padding: 32px 28px;
+      border-right: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      background-color: var(--bg);
+      transition: background-color 0.4s ease;
+    }
+
+    .practice-cell:hover {
+      background-color: #FCFCFA;
+    }
+
+    .cell-index {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
       display: block;
     }
 
-    .split-left::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(26, 26, 25, 0.12) 0%,
-        rgba(26, 26, 25, 0.03) 50%,
-        rgba(26, 26, 25, 0.20) 100%
-      );
-      pointer-events: none;
-    }
-
-    .split-right {
-      background-color: var(--papel);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 36px clamp(28px, 5vw, 64px);
-      min-height: 100vh;
-    }
-
-    .right-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--linea);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--tinta);
-    }
-
-    .right-header span.sub-tag {
-      color: var(--cota);
-      font-weight: 600;
-    }
-
-    .right-body {
-      max-width: 450px;
-      width: 100%;
-      margin: auto;
-      padding: 34px 0;
-    }
-
-    .eyebrow {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--naranja);
+    .practice-cell h2 {
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--ink);
       margin-bottom: 12px;
     }
 
-    .lead-title {
-      font-size: 21px;
-      font-weight: 700;
-      line-height: 1.3;
-      letter-spacing: -0.02em;
-      color: var(--tinta);
-      margin-bottom: 16px;
+    .practice-cell p {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--ink-secondary);
     }
 
-    .prose-block {
-      font-size: 13.5px;
-      font-weight: 400;
-      line-height: 1.68;
-      color: var(--texto);
+    /* Sala 04: Trayectoria y vínculos */
+    .index-layout {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 40px;
+    }
+
+    .index-col-main {
+      grid-column: 1 / 8;
+    }
+
+    .index-col-side {
+      grid-column: 9 / 13;
+      border-left: 1px solid var(--hairline);
+      padding-left: 28px;
+    }
+
+    .index-heading {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
       margin-bottom: 20px;
     }
 
-    .prose-block p {
-      margin-bottom: 14px;
+    .entry-list {
+      list-style: none;
     }
 
-    .prose-block p:last-child {
-      margin-bottom: 0;
+    .entry-list li {
+      padding: 13px 0;
+      border-top: 1px solid var(--hairline);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 16px;
     }
 
-    .clean-list {
+    .entry-list li:last-child {
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .entry-list strong {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .ref-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 9px;
-    }
-
-    .clean-list li {
-      font-size: 12.8px;
-      line-height: 1.56;
-      color: var(--texto);
-      padding-left: 14px;
-      position: relative;
-    }
-
-    .clean-list li::before {
-      content: "—";
-      position: absolute;
-      left: 0;
-      color: var(--naranja);
-      font-weight: 600;
-    }
-
-    .clean-list strong {
-      color: var(--tinta);
-      font-weight: 600;
-    }
-
-    .culture-note {
-      font-size: 12.8px;
-      line-height: 1.62;
-      color: var(--texto);
-      margin-top: 16px;
-    }
-
-    .dots-divider {
-      text-align: center;
+      gap: 14px;
       font-size: 13px;
-      letter-spacing: 0.35em;
-      color: var(--cota);
-      margin: 22px 0 20px;
-      user-select: none;
+      color: var(--ink-secondary);
     }
 
-    .section-block {
-      padding-top: 20px;
-      border-top: 1px solid var(--linea);
-      margin-bottom: 22px;
+    .ref-list li {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--hairline);
     }
 
-    .section-block--method {
-      padding-top: 0;
-      border-top: 0;
+    /* Sala 05: Cierre y contacto */
+    .closing-layout {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 32px;
+      align-items: end;
     }
 
-    .section-kicker {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--cota);
-      margin-bottom: 12px;
+    .closing-word {
+      grid-column: 1 / 6;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(38px, 5vw, 60px);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--ink);
     }
 
-    .editorial-note {
-      font-size: 12.5px;
-      line-height: 1.62;
-      color: var(--texto);
-      margin-top: 12px;
-    }
-
-    .contact-block {
-      padding-top: 18px;
-      border-top: 1px dotted var(--linea-fuerte);
+    .closing-links {
+      grid-column: 7 / 13;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      border-top: 1px solid var(--hairline-strong);
     }
 
-    .contact-lead {
-      font-size: 12.5px;
-      line-height: 1.58;
-      color: var(--texto);
-      margin-bottom: 4px;
-    }
-
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      align-items: center;
-    }
-
-    .direct-link {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      color: var(--tinta);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      transition: color 0.18s ease;
-    }
-
-    .direct-link:hover {
-      color: var(--naranja);
-    }
-
-    .right-footer {
+    .link-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--hairline);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 13px;
+      transition: padding-left 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+    }
+
+    .link-row > span:first-child {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .link-row:hover {
+      padding-left: 6px;
+      color: var(--accent);
+    }
+
+    .link-row .label {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    /* Colofón más chico y sutil */
+    .colophon {
+      padding: 24px 0 44px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
-      padding-top: 14px;
-      border-top: 1px solid var(--linea);
+      gap: 12px;
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
     }
 
-    .footer-left-group {
-      display: flex;
-      align-items: center;
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--cota);
-    }
-
-    .footer-right-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 10.5px;
-      font-weight: 400;
-      color: var(--cota);
-    }
-
-    .footer-right-group a {
+    .home-link {
       display: inline-flex;
       align-items: center;
-      color: var(--cota);
+      justify-content: center;
+      color: var(--ink-muted);
       text-decoration: none;
-      transition: color 0.18s ease;
+      transition: color 0.25s ease;
+      padding: 4px;
     }
 
-    .footer-right-group a:hover {
-      color: var(--tinta);
+    .home-link:hover {
+      color: var(--ink);
     }
 
-    @media (max-width: 960px) {
-      .split-layout {
-        display: block;
-        min-height: 100vh;
+    @media (prefers-reduced-motion: reduce) {
+      .stagger {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .link-row {
+        transition: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .opening-title,
+      .opening-aside,
+      .statement-lead,
+      .statement-body,
+      .index-col-main,
+      .index-col-side,
+      .closing-word,
+      .closing-links {
+        grid-column: 1 / -1;
       }
 
-      .split-left {
-        display: none;
+      .opening-aside,
+      .index-col-side {
+        border-left: none;
+        border-top: 1px solid var(--hairline);
+        padding-left: 0;
+        padding-top: 20px;
       }
 
-      .split-right {
-        width: 100%;
-        min-height: 100vh;
-        padding: 24px 20px 28px;
+      .practice-grid {
+        grid-template-columns: 1fr;
       }
 
-      .right-header {
-        flex-wrap: wrap;
-        gap: 6px 12px;
-        font-size: 10px;
-        letter-spacing: 0.11em;
+      .entry-list li {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .room-meta {
+        grid-template-columns: 32px 1fr;
+        gap: 4px 12px;
+        letter-spacing: 0.12em;
       }
 
-      .right-body {
-        max-width: 100%;
-        margin: 0;
-        padding: 22px 0 20px;
+      .room-note {
+        grid-column: 2 / -1;
+        font-size: 12.5px;
       }
 
-      .lead-title {
-        font-size: 19px;
+      .practice-cell {
+        padding: 24px 20px;
       }
 
-      .prose-block,
-      .clean-list li,
-      .culture-note,
-      .editorial-note,
-      .contact-lead {
-        overflow-wrap: break-word;
-        word-break: normal;
+      .link-row {
+        padding: 14px 0;
+        font-size: 12.5px;
       }
 
-      .right-footer {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
+      .link-row:hover {
+        padding-left: 0;
       }
     }
   </style>
 </head>
 <body>
-  <div class="split-layout">
-    <div class="split-left">
-      <img src="church.jpg" alt="Detalle de ventana vertical en templo" />
-    </div>
-    <div class="split-right">
-      <header class="right-header">
-        <span>José Carmuega</span>
-        <span class="sub-tag">Comunicación Católica</span>
-      </header>
-
-      <main class="right-body">
-        <div class="eyebrow">Presentación</div>
-        <h1 class="lead-title">Ordenar la palabra y cuidar la presencia institucional.</h1>
-
-        <div class="prose-block">
+  <div class="gallery">
+    <!-- 01 · APERTURA -->
+    <section class="room room--opening">
+      <div class="room-meta stagger">
+        <span class="room-num">01</span>
+        <span>José Carmuega — Comunicación Católica</span>
+        <span class="room-note">Sala de apertura</span>
+      </div>
+      <div class="opening-grid">
+        <h1 class="opening-title stagger">Comunicar, acompañar y cuidar la palabra.</h1>
+        <div class="opening-aside stagger">
           <p>
-            Soy comunicador y redactor con más de veinticinco años de oficio en periodismo e instituciones. Busco acompañar a parroquias, congregaciones, colegios y obras educativas en la tarea de expresar su identidad con claridad, sobriedad y respeto por su tradición.
-          </p>
-          <p>
-            Mi formación nació en el Colegio Parroquial de Morón, donde aprendí el valor de la comunidad, el estudio y el servicio discreto. Hoy pongo mi oficio al servicio de quienes necesitan ordenar su comunicación institucional —sitios web, boletines, gacetillas, redes sociales y vínculo con la comunidad— sin estridencias ni fórmulas comerciales ajenas a su espíritu.
+            Mi mundo es el católico. Mi padre me crió con Chesterton y Castellani, y por parte de mi abuela materna aprendí a vivir en comunidad parroquial. Con esta presentación busco acercarme a parroquias, fundaciones e instituciones católicas para aportar mi oficio como comunicador.
           </p>
         </div>
+      </div>
+    </section>
 
-        <ul class="clean-list">
-          <li><strong>Gestión y actualización de web e Instagram:</strong> manejo y actualización de la web, gestión del Instagram y presencia digital integral.</li>
-          <li><strong>Ordenamiento general:</strong> unificar criterios, mensajes y canales para que todo tenga coherencia y orden.</li>
-          <li><strong>Ordenamiento del equipo interno:</strong> organizar y acompañar a voluntarios y colaboradores en su trabajo cotidiano.</li>
-        </ul>
-
-        <p class="culture-note">
-          Entender la cultura propia de cada parroquia, congregación, fundación, institución o colegio es la base desde la que trabajo, cuidando siempre su historia y sus tiempos.
+    <!-- 02 · SENTIDO -->
+    <section class="room">
+      <div class="room-meta stagger">
+        <span class="room-num">02</span>
+        <span>El sentido de comunicar</span>
+        <span class="room-note">Nota conceptual</span>
+      </div>
+      <div class="statement-layout">
+        <h2 class="statement-lead stagger">Hay un mensaje que anunciar.</h2>
+        <p class="statement-body stagger">
+          Comunicar bien es encontrar las palabras, los medios y la sobriedad justa para acercar la misión, la historia y la vida de cada comunidad a quienes la buscan. Cada institución tiene proyectos, celebraciones, obras y vínculos que merecen ser conocidos con claridad.
         </p>
+      </div>
+    </section>
 
-        <div class="dots-divider" aria-hidden="true">···</div>
-
-        <div class="section-block section-block--method">
-          <div class="section-kicker">Método</div>
-          <p class="editorial-note" style="margin-top: 0;">
-            El primer paso es siempre conocernos y escuchar. A partir de una conversación personal, realizamos un diagnóstico sereno de los canales actuales, dialogamos sobre las necesidades reales de la institución, planificamos un esquema sostenible y acompañamos su ejecución cotidiana.
+    <!-- 03 · CÓMO TRABAJO -->
+    <section class="room">
+      <div class="room-meta stagger">
+        <span class="room-num">03</span>
+        <span>Cómo trabajo</span>
+        <span class="room-note">Tres registros</span>
+      </div>
+      <div class="practice-grid">
+        <article class="practice-cell stagger">
+          <span class="cell-index">Propuesta uno</span>
+          <h2>Presencia y orden</h2>
+          <p>
+            Diseño y actualización de sitios web, gestión de Instagram, Facebook y LinkedIn, boletines, gacetillas, diagnóstico y criterios editoriales para que la información sea clara y accesible.
           </p>
-        </div>
+        </article>
+        <article class="practice-cell stagger">
+          <span class="cell-index">Propuesta dos</span>
+          <h2>Puntual o sostenido</h2>
+          <p>
+            Podemos resolver una necesidad específica —un sitio, un ordenamiento, una publicación— o sostener un acompañamiento continuo según los tiempos y recursos de cada obra.
+          </p>
+        </article>
+        <article class="practice-cell stagger">
+          <span class="cell-index">Propuesta tres</span>
+          <h2>Equipos internos</h2>
+          <p>
+            Comunicar también se aprende y se comparte. Acompaño a voluntarios y colaboradores con tutorías y organización cotidiana para que la institución gane autonomía y continuidad.
+          </p>
+        </article>
+      </div>
+    </section>
 
-        <div class="section-block">
-          <div class="section-kicker">Vínculos y referencias en el ámbito católico</div>
-          <ul class="clean-list">
-            <li>Basílica Nuestra Señora del Pilar (Recoleta)</li>
-            <li>Congregación de las Hermanas del Sagrado Corazón de Jesús</li>
+    <!-- 04 · TRAYECTORIA Y VÍNCULOS -->
+    <section class="room">
+      <div class="room-meta stagger">
+        <span class="room-num">04</span>
+        <span>Antecedentes y referencias</span>
+        <span class="room-note">Archivo</span>
+      </div>
+      <div class="index-layout">
+        <div class="index-col-main stagger">
+          <div class="index-heading">Trayectoria profesional</div>
+          <ul class="entry-list">
+            <li>
+              <strong>Universidad Nacional del Oeste</strong>
+              <span>Director de Prensa y Comunicación Institucional (más de siete años).</span>
+            </li>
+            <li>
+              <strong>Vicente López</strong>
+              <span>Coordinador de Comunicación en las secretarías de Educación y Salud.</span>
+            </li>
+            <li>
+              <strong>Gobierno de la CABA</strong>
+              <span>Capacitador en comunicación para emprendedores y personas en situación de vulnerabilidad.</span>
+            </li>
+            <li>
+              <strong>Medios y publicaciones</strong>
+              <span>Productor en Radio Nacional, redactor y editor en Clarín y más de veinte años en prensa especializada.</span>
+            </li>
           </ul>
         </div>
-
-        <div class="section-block">
-          <div class="section-kicker">Antecedentes profesionales</div>
-          <ul class="clean-list">
-            <li><strong>Director de Prensa y Comunicación Institucional:</strong> más de siete años a cargo de la estrategia comunicacional, prensa y publicaciones de la Universidad Nacional del Oeste.</li>
-            <li><strong>Coordinador de Comunicación:</strong> gestión de prensa y comunicación institucional en la Secretaría de Educación y la Secretaría de Salud de Vicente López.</li>
-            <li><strong>Capacitador en Comunicación:</strong> dictado de talleres de comunicación y expresión para emprendedores y personas en situación de vulnerabilidad en el Gobierno de la Ciudad de Buenos Aires.</li>
-            <li><strong>Periodismo y Medios:</strong> productor en Radio Nacional, redactor y editor en el diario Clarín, y más de veinte años de trayectoria editorial en publicaciones especializadas.</li>
+        <div class="index-col-side stagger">
+          <div class="index-heading">Vínculos y referencias</div>
+          <ul class="ref-list">
+            <li>Basílica Nuestra Señora del Pilar (Recoleta).</li>
+            <li>Congregación de las Hermanas del Sagrado Corazón de Jesús.</li>
           </ul>
         </div>
+      </div>
+    </section>
 
-        <div class="contact-block">
-          <p class="contact-lead">
-            Quedo a entera disposición para conversar personalmente o coordinar una primera reunión de presentación.
-          </p>
-          <div class="contact-links">
-            <a href="https://wa.me/5491158534321" target="_blank" rel="noopener" class="direct-link">
-              WhatsApp: +54 9 11 5853-4321
-            </a>
-            <a href="mailto:josecarmuega@gmail.com" class="direct-link">
-              josecarmuega@gmail.com
-            </a>
-          </div>
+    <!-- 05 · CIERRE -->
+    <section class="room">
+      <div class="room-meta stagger">
+        <span class="room-num">05</span>
+        <span>Contacto directo</span>
+        <span class="room-note">Buenos Aires</span>
+      </div>
+      <div class="closing-layout">
+        <h2 class="closing-word stagger">Conversemos.</h2>
+        <div class="closing-links stagger">
+          <a class="link-row" href="https://wa.me/5491158534321" target="_blank" rel="noopener">
+            <span>+54 9 11 5853-4321</span>
+            <span class="label">WhatsApp</span>
+          </a>
+          <a class="link-row" href="mailto:josecarmuega.estudio@gmail.com">
+            <span>josecarmuega.estudio@gmail.com</span>
+            <span class="label">Correo</span>
+          </a>
+          <a class="link-row" href="https://www.linkedin.com/in/josecarmuega/" target="_blank" rel="noopener">
+            <span>linkedin.com/in/josecarmuega</span>
+            <span class="label">LinkedIn</span>
+          </a>
+          <a class="link-row" href="https://instagram.com/jose.carmuega" target="_blank" rel="noopener">
+            <span>@jose.carmuega</span>
+            <span class="label">Instagram</span>
+          </a>
+          <a class="link-row" href="https://josecarmuega.com">
+            <span>josecarmuega.com</span>
+            <span class="label">Sitio</span>
+          </a>
         </div>
-      </main>
+      </div>
+    </section>
 
-      <footer class="right-footer">
-        <div class="footer-left-group">
-          <span>Ciudad de Buenos Aires</span>
-        </div>
-        <div class="footer-right-group">
-          <a href="https://instagram.com/jose.carmuega" target="_blank" rel="noopener">@jose.carmuega</a>
-          <span>·</span>
-          <a href="index.html">josecarmuega.com</a>
-        </div>
-      </footer>
-    </div>
+    <footer class="colophon">
+      <span>José Carmuega · Ciudad de Buenos Aires</span>
+      <a class="home-link" href="https://josecarmuega.com" aria-label="Volver al inicio" title="Volver al inicio">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+        </svg>
+      </a>
+    </footer>
   </div>
+
+  <script>
+    (function () {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const items = document.querySelectorAll('.stagger');
+
+      if (reduced || !('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('is-shown'); });
+      } else {
+        const io = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-shown');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+        items.forEach(function (el) { io.observe(el); });
+      }
+    })();
+  </script>
 </body>
 </html>
