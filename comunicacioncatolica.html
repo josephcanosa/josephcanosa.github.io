@@ -49,13 +49,17 @@
       width: 100%;
       max-width: 1240px;
       margin: 0 auto;
-      padding: 0 clamp(18px, 5vw, 72px);
+      padding: 0 clamp(20px, 5vw, 72px);
     }
 
     /* Cada sala funciona como una composición autónoma */
     .room {
       padding: clamp(56px, 10vw, 136px) 0;
       border-bottom: 1px solid var(--hairline);
+      opacity: var(--room-opacity, 1);
+      transform: translateY(var(--room-shift, 0px));
+      transition: opacity 0.55s ease, transform 0.55s ease;
+      will-change: opacity, transform;
     }
 
     .room:last-of-type {
@@ -64,7 +68,7 @@
 
     .room-meta {
       display: grid;
-      grid-template-columns: 64px minmax(0, 1fr) auto;
+      grid-template-columns: 72px minmax(0, 1fr) auto;
       align-items: baseline;
       gap: 16px;
       font-size: 10.5px;
@@ -92,22 +96,9 @@
       color: var(--ink-muted);
     }
 
-    /* Microanimaciones sutiles */
-    .stagger {
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .stagger.is-shown {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     /* Sala 01: Apertura tipográfica */
     .room--opening {
-      padding-top: clamp(40px, 8vw, 96px);
+      padding-top: clamp(44px, 8vw, 96px);
     }
 
     .opening-grid {
@@ -312,7 +303,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       padding: 15px 0;
       border-bottom: 1px solid var(--hairline);
       text-decoration: none;
@@ -370,9 +361,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .stagger {
-        opacity: 1;
-        transform: none;
+      .room {
+        opacity: 1 !important;
+        transform: none !important;
         transition: none;
       }
       .link-row {
@@ -410,11 +401,11 @@
       }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 560px) {
       .room-meta {
         grid-template-columns: 32px minmax(0, 1fr);
         gap: 4px 12px;
-        letter-spacing: 0.11em;
+        letter-spacing: 0.12em;
       }
 
       .room-note {
@@ -423,7 +414,7 @@
       }
 
       .practice-cell {
-        padding: 22px 18px;
+        padding: 24px 20px;
       }
 
       .link-row {
@@ -441,14 +432,14 @@
   <div class="gallery">
     <!-- 01 · APERTURA -->
     <section class="room room--opening">
-      <div class="room-meta stagger">
+      <div class="room-meta">
         <span class="room-num">01</span>
         <span>José Carmuega — Comunicación Católica</span>
         <span class="room-note">Sala de apertura</span>
       </div>
       <div class="opening-grid">
-        <h1 class="opening-title stagger">Comunicar, acompañar y cuidar la palabra.</h1>
-        <div class="opening-aside stagger">
+        <h1 class="opening-title">Comunicar, acompañar y cuidar la palabra.</h1>
+        <div class="opening-aside">
           <p>
             Mi mundo es el católico. Mi padre me crió con Chesterton y Castellani, y por parte de mi abuela materna aprendí a vivir en comunidad parroquial. Con esta presentación busco acercarme a parroquias, fundaciones e instituciones católicas para aportar mi oficio como comunicador.
           </p>
@@ -458,14 +449,14 @@
 
     <!-- 02 · SENTIDO -->
     <section class="room">
-      <div class="room-meta stagger">
+      <div class="room-meta">
         <span class="room-num">02</span>
         <span>El sentido de comunicar</span>
         <span class="room-note">Nota conceptual</span>
       </div>
       <div class="statement-layout">
-        <h2 class="statement-lead stagger">Hay un mensaje que anunciar.</h2>
-        <p class="statement-body stagger">
+        <h2 class="statement-lead">Hay un mensaje que anunciar.</h2>
+        <p class="statement-body">
           Comunicar bien es encontrar las palabras, los medios y la sobriedad justa para acercar la misión, la historia y la vida de cada comunidad a quienes la buscan. Cada institución tiene proyectos, celebraciones, obras y vínculos que merecen ser conocidos con claridad.
         </p>
       </div>
@@ -473,27 +464,27 @@
 
     <!-- 03 · CÓMO TRABAJO -->
     <section class="room">
-      <div class="room-meta stagger">
+      <div class="room-meta">
         <span class="room-num">03</span>
         <span>Cómo trabajo</span>
         <span class="room-note">Tres registros</span>
       </div>
       <div class="practice-grid">
-        <article class="practice-cell stagger">
+        <article class="practice-cell">
           <span class="cell-index">Propuesta uno</span>
           <h2>Presencia y orden</h2>
           <p>
             Diseño y actualización de sitios web, gestión de Instagram, Facebook y LinkedIn, boletines, gacetillas, diagnóstico y criterios editoriales para que la información sea clara y accesible.
           </p>
         </article>
-        <article class="practice-cell stagger">
+        <article class="practice-cell">
           <span class="cell-index">Propuesta dos</span>
           <h2>Puntual o sostenido</h2>
           <p>
             Podemos resolver una necesidad específica —un sitio, un ordenamiento, una publicación— o sostener un acompañamiento continuo según los tiempos y recursos de cada obra.
           </p>
         </article>
-        <article class="practice-cell stagger">
+        <article class="practice-cell">
           <span class="cell-index">Propuesta tres</span>
           <h2>Equipos internos</h2>
           <p>
@@ -505,13 +496,13 @@
 
     <!-- 04 · TRAYECTORIA Y VÍNCULOS -->
     <section class="room">
-      <div class="room-meta stagger">
+      <div class="room-meta">
         <span class="room-num">04</span>
         <span>Antecedentes y referencias</span>
         <span class="room-note">Archivo</span>
       </div>
       <div class="index-layout">
-        <div class="index-col-main stagger">
+        <div class="index-col-main">
           <div class="index-heading">Trayectoria profesional</div>
           <ul class="entry-list">
             <li>
@@ -532,7 +523,7 @@
             </li>
           </ul>
         </div>
-        <div class="index-col-side stagger">
+        <div class="index-col-side">
           <div class="index-heading">Vínculos y referencias</div>
           <ul class="ref-list">
             <li>Basílica Nuestra Señora del Pilar (Recoleta).</li>
@@ -544,14 +535,14 @@
 
     <!-- 05 · CIERRE -->
     <section class="room">
-      <div class="room-meta stagger">
+      <div class="room-meta">
         <span class="room-num">05</span>
         <span>Contacto directo</span>
         <span class="room-note">Buenos Aires</span>
       </div>
       <div class="closing-layout">
-        <h2 class="closing-word stagger">Conversemos.</h2>
-        <div class="closing-links stagger">
+        <h2 class="closing-word">Conversemos.</h2>
+        <div class="closing-links">
           <a class="link-row" href="https://wa.me/5491158534321" target="_blank" rel="noopener">
             <span>+54 9 11 5853-4321</span>
             <span class="label">WhatsApp</span>
@@ -590,22 +581,98 @@
   <script>
     (function () {
       const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const items = document.querySelectorAll('.stagger');
+      const rooms = Array.from(document.querySelectorAll('.room'));
 
-      if (reduced || !('IntersectionObserver' in window)) {
-        items.forEach(function (el) { el.classList.add('is-shown'); });
-      } else {
-        const io = new IntersectionObserver(function (entries, observer) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-shown');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
-
-        items.forEach(function (el) { io.observe(el); });
+      if (reduced || !rooms.length) {
+        rooms.forEach(function (room) {
+          room.style.setProperty('--room-opacity', '1');
+          room.style.setProperty('--room-shift', '0px');
+        });
+        return;
       }
+
+      let lastScrollY = window.scrollY || window.pageYOffset || 0;
+      let direction = 'down';
+      let ticking = false;
+
+      function updateRooms() {
+        const currentY = window.scrollY || window.pageYOffset || 0;
+        if (Math.abs(currentY - lastScrollY) > 1) {
+          direction = currentY > lastScrollY ? 'down' : 'up';
+          lastScrollY = currentY;
+        }
+
+        const vh = window.innerHeight || 800;
+        const rects = rooms.map(function (r) { return r.getBoundingClientRect(); });
+
+        let activeIndex = 0;
+        if (direction === 'down') {
+          activeIndex = rects.findIndex(function (rect) {
+            return rect.bottom > vh * 0.24;
+          });
+          if (activeIndex === -1) activeIndex = rects.length - 1;
+        } else {
+          for (let i = rects.length - 1; i >= 0; i--) {
+            if (rects[i].top < vh * 0.72) {
+              activeIndex = i;
+              break;
+            }
+          }
+        }
+
+        rooms.forEach(function (room, idx) {
+          const rect = rects[idx];
+          let opacity = 0;
+          let shift = 0;
+
+          if (idx === activeIndex) {
+            const nextRect = rects[idx + 1];
+            const prevRect = rects[idx - 1];
+
+            if (direction === 'down' && nextRect && nextRect.top < vh * 0.88) {
+              const fadeOut = Math.min(Math.max((vh * 0.88 - nextRect.top) / (vh * 0.42), 0), 1);
+              opacity = 1 - fadeOut;
+              shift = -fadeOut * 10;
+            } else if (direction === 'up' && prevRect && prevRect.bottom > vh * 0.12) {
+              const fadeOut = Math.min(Math.max((prevRect.bottom - vh * 0.12) / (vh * 0.42), 0), 1);
+              opacity = 1 - fadeOut;
+              shift = fadeOut * 10;
+            } else {
+              opacity = 1;
+              shift = 0;
+            }
+          } else if (idx === activeIndex + 1 && direction === 'down') {
+            const enter = Math.min(Math.max((vh * 0.96 - rect.top) / (vh * 0.36), 0), 1);
+            opacity = enter;
+            shift = (1 - enter) * 12;
+          } else if (idx === activeIndex - 1 && direction === 'up') {
+            const enter = Math.min(Math.max((rect.bottom - vh * 0.04) / (vh * 0.36), 0), 1);
+            opacity = enter;
+            shift = -(1 - enter) * 12;
+          } else {
+            opacity = 0;
+            shift = idx < activeIndex ? -12 : 12;
+          }
+
+          if (opacity < 0.02) opacity = 0;
+          if (opacity > 0.98) opacity = 1;
+
+          room.style.setProperty('--room-opacity', opacity.toFixed(3));
+          room.style.setProperty('--room-shift', shift.toFixed(1) + 'px');
+        });
+
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          window.requestAnimationFrame(updateRooms);
+          ticking = true;
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', updateRooms, { passive: true });
+      updateRooms();
     })();
   </script>
 </body>
