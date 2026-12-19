@@ -54,12 +54,16 @@
 
     /* Cada sala funciona como una composición autónoma */
     .room {
-      padding: clamp(56px, 10vw, 136px) 0;
+      position: relative;
+      padding: clamp(56px, 10vw, 136px) 0 clamp(56px, 8vw, 96px);
       border-bottom: 1px solid var(--hairline);
       opacity: var(--room-opacity, 1);
       transform: translateY(var(--room-shift, 0px));
       transition: opacity 0.55s ease, transform 0.55s ease;
       will-change: opacity, transform;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .room:last-of-type {
@@ -96,9 +100,12 @@
       color: var(--ink-muted);
     }
 
-    /* Sala 01: Apertura tipográfica */
+    /* Sala 01: Apertura tipográfica (toma todo el primer scroll) */
     .room--opening {
-      padding-top: clamp(44px, 8vw, 96px);
+      min-height: 92svh;
+      padding-top: clamp(44px, 7vw, 88px);
+      padding-bottom: clamp(44px, 6vw, 68px);
+      justify-content: space-between;
     }
 
     .opening-grid {
@@ -106,6 +113,7 @@
       grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: 32px;
       align-items: start;
+      margin: auto 0;
     }
 
     .opening-title {
@@ -130,6 +138,45 @@
 
     .opening-aside p + p {
       margin-top: 14px;
+    }
+
+    /* Flechita para bajar al siguiente bloque */
+    .next-room {
+      align-self: center;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-top: clamp(32px, 5vw, 56px);
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .next-room:hover {
+      color: var(--accent);
+      transform: translateY(2px);
+    }
+
+    .next-room svg {
+      width: 18px;
+      height: 18px;
+      animation: arrowFloat 2.6s ease-in-out infinite;
+    }
+
+    @keyframes arrowFloat {
+      0%, 100% {
+        transform: translateY(0);
+        opacity: 0.7;
+      }
+      50% {
+        transform: translateY(4px);
+        opacity: 1;
+      }
     }
 
     /* Sala 02: Sentido */
@@ -407,7 +454,8 @@
         transform: none !important;
         transition: none;
       }
-      .star-spark {
+      .star-spark,
+      .next-room svg {
         animation: none;
       }
       .link-row {
@@ -446,9 +494,20 @@
     }
 
     @media (max-width: 560px) {
+      .room--opening {
+        min-height: 100svh;
+        padding-top: 32px;
+        padding-bottom: 28px;
+      }
+
       .opening-title {
-        font-size: clamp(36px, 9.6vw, 48px);
-        line-height: 1.08;
+        font-size: clamp(38px, 11vw, 54px);
+        line-height: 1.06;
+      }
+
+      .opening-aside {
+        font-size: 13.5px;
+        padding-top: 18px;
       }
 
       .room-meta {
@@ -474,13 +533,17 @@
       .link-row:hover {
         padding-left: 0;
       }
+
+      .next-room {
+        margin-top: 28px;
+      }
     }
   </style>
 </head>
 <body>
   <div class="gallery">
     <!-- 01 · APERTURA -->
-    <section class="room room--opening">
+    <section class="room room--opening" id="sala-01">
       <div class="room-meta">
         <span class="room-num">01</span>
         <span>José Carmuega — Comunicación Católica</span>
@@ -494,10 +557,16 @@
           </p>
         </div>
       </div>
+      <a class="next-room" href="#sala-02" aria-label="Bajar a la siguiente sección">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14"></path>
+          <path d="M19 12l-7 7-7-7"></path>
+        </svg>
+      </a>
     </section>
 
     <!-- 02 · SENTIDO -->
-    <section class="room">
+    <section class="room" id="sala-02">
       <div class="room-meta">
         <span class="room-num">02</span>
         <span>El sentido de comunicar</span>
@@ -509,10 +578,16 @@
           Comunicar bien es encontrar las palabras, los medios y la sobriedad justa para acercar la misión, la historia y la vida de cada comunidad a quienes la buscan. Cada institución tiene proyectos, celebraciones, obras y vínculos que merecen ser conocidos con claridad.
         </p>
       </div>
+      <a class="next-room" href="#sala-03" aria-label="Bajar a la siguiente sección">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14"></path>
+          <path d="M19 12l-7 7-7-7"></path>
+        </svg>
+      </a>
     </section>
 
     <!-- 03 · CÓMO TRABAJO -->
-    <section class="room">
+    <section class="room" id="sala-03">
       <div class="room-meta">
         <span class="room-num">03</span>
         <span>Cómo trabajo</span>
@@ -541,10 +616,16 @@
           </p>
         </article>
       </div>
+      <a class="next-room" href="#sala-04" aria-label="Bajar a la siguiente sección">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14"></path>
+          <path d="M19 12l-7 7-7-7"></path>
+        </svg>
+      </a>
     </section>
 
     <!-- 04 · PARA QUÉ SIRVE UNA COMUNICACIÓN ORDENADA -->
-    <section class="room">
+    <section class="room" id="sala-04">
       <div class="room-meta">
         <span class="room-num">04</span>
         <span>Impacto en la comunidad</span>
@@ -586,10 +667,16 @@
           </p>
         </article>
       </div>
+      <a class="next-room" href="#sala-05" aria-label="Bajar a la siguiente sección">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14"></path>
+          <path d="M19 12l-7 7-7-7"></path>
+        </svg>
+      </a>
     </section>
 
     <!-- 05 · TRAYECTORIA Y VÍNCULOS -->
-    <section class="room">
+    <section class="room" id="sala-05">
       <div class="room-meta">
         <span class="room-num">05</span>
         <span>Antecedentes y referencias</span>
@@ -625,10 +712,16 @@
           </ul>
         </div>
       </div>
+      <a class="next-room" href="#sala-06" aria-label="Bajar a la siguiente sección">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14"></path>
+          <path d="M19 12l-7 7-7-7"></path>
+        </svg>
+      </a>
     </section>
 
     <!-- 06 · CIERRE -->
-    <section class="room">
+    <section class="room" id="sala-06">
       <div class="room-meta">
         <span class="room-num">06</span>
         <span>Contacto directo</span>
