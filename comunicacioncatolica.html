@@ -202,6 +202,47 @@
       color: var(--ink-secondary);
     }
 
+    /* Bloque separado: ¿Para qué sirve una comunicación ordenada? */
+    .benefits-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(28px, 3.4vw, 40px);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: clamp(24px, 3.5vw, 36px);
+    }
+
+    .star-spark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      margin-bottom: 14px;
+      color: var(--accent);
+      animation: miniDestello 4.2s ease-in-out infinite;
+    }
+
+    .practice-cell:nth-child(2) .star-spark {
+      animation-delay: 1.4s;
+    }
+
+    .practice-cell:nth-child(3) .star-spark {
+      animation-delay: 2.8s;
+    }
+
+    @keyframes miniDestello {
+      0%, 82%, 100% {
+        opacity: 0.72;
+        transform: scale(1);
+      }
+      90% {
+        opacity: 1;
+        transform: scale(1.18);
+      }
+    }
+
     /* Sala 04: Trayectoria y vínculos */
     .index-layout {
       display: grid;
@@ -366,6 +407,9 @@
         transform: none !important;
         transition: none;
       }
+      .star-spark {
+        animation: none;
+      }
       .link-row {
         transition: none;
       }
@@ -402,6 +446,11 @@
     }
 
     @media (max-width: 560px) {
+      .opening-title {
+        font-size: clamp(36px, 9.6vw, 48px);
+        line-height: 1.08;
+      }
+
       .room-meta {
         grid-template-columns: 32px minmax(0, 1fr);
         gap: 4px 12px;
@@ -489,6 +538,51 @@
           <h2>Equipos internos</h2>
           <p>
             Comunicar también se aprende y se comparte. Acompaño a voluntarios y colaboradores con tutorías y organización cotidiana para que la institución gane autonomía y continuidad.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03B · PARA QUÉ SIRVE UNA COMUNICACIÓN ORDENADA -->
+    <section class="room">
+      <div class="room-meta">
+        <span class="room-num">03b</span>
+        <span>¿Para qué sirve una comunicación ordenada?</span>
+        <span class="room-note">Impacto en la comunidad</span>
+      </div>
+      <h2 class="benefits-heading">¿Para qué sirve una comunicación ordenada?</h2>
+      <div class="practice-grid">
+        <article class="practice-cell">
+          <span class="star-spark" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" />
+            </svg>
+          </span>
+          <h2>Más alcance y claridad</h2>
+          <p>
+            Cuando los canales están prolijos y al día, la gente encuentra horarios, avisos y datos sin perderse, y una presentación cuidada invita a quedarse, compartir y acercarse.
+          </p>
+        </article>
+        <article class="practice-cell">
+          <span class="star-spark" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" />
+            </svg>
+          </span>
+          <h2>Menos desgaste diario</h2>
+          <p>
+            Se corta el ir y venir de apagar incendios o armar todo a último momento; el equipo sabe qué publicar, cuándo y con qué criterio, sin depender de una sola persona.
+          </p>
+        </article>
+        <article class="practice-cell">
+          <span class="star-spark" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" />
+            </svg>
+          </span>
+          <h2>Credibilidad y continuidad</h2>
+          <p>
+            La institución proyecta seriedad hacia afuera —vecinos, benefactores, otras obras— y sostiene su presencia en el tiempo aunque cambien los turnos o los voluntarios.
           </p>
         </article>
       </div>
@@ -598,7 +692,6 @@
       function updateRooms() {
         const currentY = Math.max(0, window.scrollY || window.pageYOffset || 0);
 
-        // Garantía absoluta: si la página está arriba, el primer bloque siempre se ve nítido
         if (currentY <= 40) {
           direction = 'down';
           lastScrollY = currentY;
