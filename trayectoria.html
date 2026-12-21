@@ -8,6 +8,87 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+    <style>
+        .jc-cv-archive {
+            margin-top: 44px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(28, 28, 28, 0.14);
+        }
+        .jc-cv-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 10px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.11em;
+            color: #7A7874;
+            margin-bottom: 14px;
+        }
+        .jc-cv-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .jc-cv-item {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+            gap: 6px 18px;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(28, 28, 28, 0.08);
+            font-family: 'Inter', sans-serif;
+            font-size: 12.5px;
+            line-height: 1.5;
+        }
+        .jc-cv-item:last-child {
+            border-bottom: none;
+        }
+        .jc-cv-org {
+            font-weight: 500;
+            color: #2B2A28;
+        }
+        .jc-cv-role {
+            color: #6B6965;
+        }
+        .jc-cv-notes {
+            margin-top: 32px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(28, 28, 28, 0.12);
+        }
+        .jc-cv-notes-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .jc-cv-note-item {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(28, 28, 28, 0.07);
+            font-family: 'Inter', sans-serif;
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: #2B2A28;
+        }
+        .jc-cv-note-item:last-child {
+            border-bottom: none;
+        }
+        .jc-cv-note-meta {
+            color: #7A7874;
+            margin-right: 6px;
+        }
+        .jc-cv-note-link {
+            color: inherit;
+            text-decoration: underline;
+            text-decoration-color: rgba(28, 28, 28, 0.35);
+            text-underline-offset: 3px;
+        }
+        .jc-cv-note-link:hover {
+            text-decoration-color: currentColor;
+        }
+        @media (max-width: 640px) {
+            .jc-cv-item {
+                grid-template-columns: 1fr;
+                gap: 2px;
+            }
+        }
+    </style>
 </head>
 <body>
 <div class="jc-page jc-scrollable">
@@ -47,6 +128,58 @@
           En ese recorrido, compartí proyectos con profesionales, estudios y organizaciones de distintos ámbitos. Quiero destacar especialmente mi trabajo con el arquitecto <a href="https://guillermotella.com/" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;">Guillermo Tella</a>, la <a href="https://fundacionciudadania.org/" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;">Fundación Ciudadanía</a>, <a href="https://torchio.com.ar/" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;">Estudio Torchio</a> y la compañía de turismo de lujo <a href="https://www.newbet.com.ar/" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;">New Bet Travel</a>.
         </p>
       </div>
+
+      <section class="jc-cv-archive" aria-label="Registro institucional y editorial">
+        <div class="jc-cv-label">Registro institucional y editorial</div>
+        <ul class="jc-cv-list">
+          <li class="jc-cv-item">
+            <span class="jc-cv-org">Universidad Nacional del Oeste</span>
+            <span class="jc-cv-role">Dirección de prensa, comunicación institucional, proyecto editorial y representación ante el Consejo Interuniversitario Nacional</span>
+          </li>
+          <li class="jc-cv-item">
+            <span class="jc-cv-org">Municipalidad de Vicente López</span>
+            <span class="jc-cv-role">Coordinación de comunicación en la Secretaría de Educación</span>
+          </li>
+          <li class="jc-cv-item">
+            <span class="jc-cv-org">Gobierno de la Ciudad de Buenos Aires</span>
+            <span class="jc-cv-role">Mentoría y consultoría en comunicación e identidad digital</span>
+          </li>
+          <li class="jc-cv-item">
+            <span class="jc-cv-org">Cámara de Diputados de Santa Fe</span>
+            <span class="jc-cv-role">Estrategia y comunicación digital institucional</span>
+          </li>
+          <li class="jc-cv-item">
+            <span class="jc-cv-org">Clarín</span>
+            <span class="jc-cv-role">Edición y periodismo</span>
+          </li>
+          <li class="jc-cv-item">
+            <span class="jc-cv-org">Revista Vivienda</span>
+            <span class="jc-cv-role">Edición general, publicaciones especiales y coordinación del concurso Vivienda Joven</span>
+          </li>
+          <li class="jc-cv-item">
+            <span class="jc-cv-org">Radio Nacional y Radio El Mundo</span>
+            <span class="jc-cv-role">Producción periodística</span>
+          </li>
+          <li class="jc-cv-item">
+            <span class="jc-cv-org">Prensa y medios locales</span>
+            <span class="jc-cv-role">Columnas y redacción en FM Oeste y El Diario de Morón</span>
+          </li>
+        </ul>
+
+        <div class="jc-cv-notes" aria-label="Publicaciones seleccionadas">
+          <div class="jc-cv-label">Publicaciones seleccionadas</div>
+          <ul class="jc-cv-notes-list">
+            <li class="jc-cv-note-item">
+              <span class="jc-cv-note-meta">Opinión · Perfil —</span>
+              <a href="https://www.perfil.com/noticias/opinion/17-millones-de-personas-viven-en-menos-del-1-del-territorio-nacional.phtml" target="_blank" rel="noopener" class="jc-cv-note-link">Déficit habitacional</a>
+            </li>
+            <li class="jc-cv-note-item">
+              <span class="jc-cv-note-meta">Arquitectura · MDZ —</span>
+              <a href="https://www.mdzol.com/mundo/2026/2/18/el-bumeran-groenlandia-un-lugar-encuentro-el-artico-1934142.html" target="_blank" rel="noopener" class="jc-cv-note-link">El búmeran de Groenlandia, un lugar de encuentro en el Ártico</a>
+            </li>
+          </ul>
+        </div>
+      </section>
 
     </main>
   </div>
