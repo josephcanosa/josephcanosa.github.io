@@ -30,6 +30,66 @@
             margin: 0 2px;
             flex-shrink: 0;
         }
+        @keyframes jcLineReveal {
+            from {
+                clip-path: inset(0 0 100% 0);
+                transform: translateY(10px);
+            }
+            to {
+                clip-path: inset(0 0 0% 0);
+                transform: translateY(0);
+            }
+        }
+        @keyframes jcProofFlash {
+            0% {
+                opacity: 0;
+                transform: scaleX(0.4);
+            }
+            35% {
+                opacity: 0.85;
+                transform: scaleX(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scaleX(1.06);
+            }
+        }
+        .jc-page h1.jc-headline .jc-line-1,
+        .jc-page h1.jc-headline .jc-line-2 {
+            display: inline-block;
+            animation: jcLineReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .jc-page h1.jc-headline .jc-line-2 {
+            animation-delay: 0.14s;
+        }
+        .jc-page h1.jc-headline .jc-accent {
+            position: relative;
+        }
+        .jc-page h1.jc-headline .jc-accent::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0.04em;
+            height: 2px;
+            background: #FF7825;
+            transform-origin: left center;
+            opacity: 0;
+            pointer-events: none;
+            animation: jcProofFlash 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .jc-page h1.jc-headline .jc-line-1,
+            .jc-page h1.jc-headline .jc-line-2 {
+                animation: none;
+                clip-path: none;
+                transform: none;
+            }
+            .jc-page h1.jc-headline .jc-accent::after {
+                animation: none;
+                opacity: 0;
+            }
+        }
     </style>
 </head>
 <body>
@@ -51,8 +111,8 @@
 </header>
 <main class="jc-hero">
 <h1 class="jc-headline">
-Comunicación, estrategia y contenidos. 
-Trabajo con personas, empresas e instituciones para pensar, ordenar y desarrollar su <span class="jc-accent">mensaje.</span>
+<span class="jc-line-1">Comunicación, estrategia y contenidos.</span><br>
+<span class="jc-line-2">Trabajo con personas, empresas e instituciones para pensar, ordenar y desarrollar su <span class="jc-accent">mensaje.</span></span>
 </h1>
 </main>
 <footer class="jc-footer">
