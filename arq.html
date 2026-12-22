@@ -334,11 +334,18 @@
       color: #FFFFFF;
     }
 
+    /* Ajustes exclusivos para mobile */
     @media (max-width: 768px) {
       .layer {
-        min-height: auto;
-        padding: 64px 24px 88px;
-        box-shadow: none;
+        position: sticky;
+        top: var(--layer-top, var(--topbar-h));
+        min-height: calc(100svh - var(--topbar-h));
+        padding: 88px 24px 72px;
+        box-shadow: 0 -20px 44px rgba(0, 0, 0, 0.22);
+      }
+
+      .layer-inner {
+        margin: auto 0;
       }
 
       .system-list li,
@@ -348,8 +355,31 @@
         gap: 12px 24px;
       }
 
+      .layer--negro:last-child {
+        align-items: flex-end;
+        padding-top: 180px;
+        padding-bottom: 44px;
+        box-shadow: none;
+      }
+
+      .layer--negro:last-child .layer-inner {
+        margin: 0;
+        text-align: left;
+      }
+
+      .layer--negro:last-child h2 {
+        text-align: left;
+        margin-bottom: 24px;
+      }
+
+      .contact-grid {
+        gap: 20px;
+        padding-top: 20px;
+      }
+
       .layer-close {
-        margin-top: 56px;
+        margin-top: 44px;
+        padding-top: 20px;
       }
     }
 
@@ -453,8 +483,8 @@
           <div>
             <h3 class="cv-heading">Voluntariado</h3>
             <ul class="cv-items">
-              <li><strong>Basílica Nuestra Señora del Pilar</strong><span>Recoleta · vínculo institucional.</span></li>
-              <li><strong>Hermanas del Sagrado Corazón de Jesús</strong><span>Referencia institucional.</span></li>
+              <li><strong>Basílica Nuestra Señora del Pilar</strong><span>Relación con los medios.</span></li>
+              <li><strong>Hermanas del Sagrado Corazón de Jesús</strong><span>Asesoría en comunicación.</span></li>
             </ul>
           </div>
         </div>
@@ -517,7 +547,25 @@
 
   <script>
     (function () {
+      const topbarH = 52;
       const layers = Array.from(document.querySelectorAll('.layer'));
+
+      function syncMobileStickyOffsets() {
+        const isMobile = window.innerWidth <= 768;
+        const vh = window.innerHeight;
+        layers.forEach((layer) => {
+          if (!isMobile) {
+            layer.style.removeProperty('--layer-top');
+            return;
+          }
+          const h = layer.offsetHeight;
+          const maxOffset = Math.max(topbarH, vh - h);
+          layer.style.setProperty('--layer-top', `${maxOffset}px`);
+        });
+      }
+
+      syncMobileStickyOffsets();
+      window.addEventListener('resize', syncMobileStickyOffsets, { passive: true });
 
       if (!('IntersectionObserver' in window)) {
         layers.forEach((el) => el.classList.add('is-visible'));
