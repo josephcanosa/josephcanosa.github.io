@@ -86,6 +86,7 @@
       position: sticky;
       top: var(--layer-top, var(--topbar-h));
       min-height: calc(100svh - var(--topbar-h));
+      min-height: calc(100dvh - var(--topbar-h));
       padding: clamp(68px, 9vh, 112px) clamp(24px, 6vw, 96px) clamp(96px, 12vh, 136px);
       display: flex;
       align-items: center;
@@ -129,9 +130,11 @@
     .layer:nth-child(6) { z-index: 6; }
     .layer:nth-child(7) {
       z-index: 7;
-      min-height: calc(100svh - var(--topbar-h));
-      padding-top: clamp(68px, 9vh, 112px);
-      padding-bottom: clamp(68px, 9vh, 112px);
+      min-height: 100vh;
+      min-height: 100svh;
+      min-height: 100dvh;
+      padding-top: calc(var(--topbar-h) + clamp(36px, 6vh, 72px));
+      padding-bottom: clamp(44px, 7vh, 84px);
       display: flex;
       align-items: center;
     }
@@ -184,6 +187,10 @@
       line-height: 1.75;
       color: var(--muted-color);
       max-width: 54ch;
+    }
+
+    .lead-copy + .lead-copy {
+      margin-top: 16px;
     }
 
     /* Bloque 02: método */
@@ -312,15 +319,6 @@
     }
 
     /* Bloque breves palabras / nota de archivo */
-    .archive-kicker {
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--muted-color);
-      margin-bottom: 14px;
-    }
-
     .archive-copy {
       font-size: clamp(15px, 1.35vw, 18px);
       font-weight: 300;
@@ -405,9 +403,12 @@
 
       .layer--negro:last-child {
         align-items: flex-end;
-        padding-top: 120px;
+        min-height: 100vh;
+        min-height: 100svh;
+        min-height: 100dvh;
+        padding-top: calc(var(--topbar-h) + 68px);
         padding-bottom: 72px;
-        box-shadow: none;
+        box-shadow: 0 -24px 0 var(--negro), 0 -20px 44px rgba(0, 0, 0, 0.35);
       }
 
       .layer--negro:last-child .layer-inner {
@@ -444,7 +445,7 @@
 <body>
   <header class="topbar">
     <a href="index.html">José Carmuega</a>
-    <span class="muted">Arquitectura · Buenos Aires</span>
+    <span class="muted">Buenos Aires</span>
   </header>
 
   <main class="layers" id="layers">
@@ -458,6 +459,9 @@
         <h1>Cuidar la obra y su memoria.</h1>
         <p class="lead-copy">
           Más de veinte años en edición de arquitectura. Acompaño estudios para que su voz refleje con fidelidad lo construido, sin modas efímeras ni métricas vacías.
+        </p>
+        <p class="lead-copy">
+          Me dedico a la comunicación digital para arquitectos, estudios de arquitectura y empresas del sector.
         </p>
       </div>
     </section>
@@ -575,12 +579,11 @@
       <div class="layer-inner">
         <div class="meta-row">
           <span class="num">06</span>
-          <span class="eyebrow">Breves palabras</span>
+          <span class="eyebrow">Nota de archivo</span>
         </div>
         <h2>Breves palabras.</h2>
-        <div class="archive-kicker">Nota de archivo</div>
         <p class="archive-copy">
-          A lo largo de los años me vinculé, desde la edición editorial, con cientos de arquitectos. Ese recorrido comenzó gracias a mi padre, el Arq. Daniel Roberto Carmuega, en la Revista "Vivienda" —la revista fundada por mi abuelo Roberto—, continuó junto al urbanista Guillermo Tella y me llevó a redacciones como Clarín Arquitectura y a trabajar con referentes de la comunicación de autor como Alejandro Torchio.
+          A lo largo de los años me vinculé, desde la edición, con cientos de arquitectos. Ese recorrido comenzó gracias a mi padre, el Arq. Daniel Roberto Carmuega, en la Revista "Vivienda" —la revista fundada por mi abuelo Roberto—, continuó junto al urbanista Guillermo Tella y me llevó a redacciones como Clarín Arquitectura y a trabajar con referentes de la comunicación de autor como Alejandro Torchio.
         </p>
       </div>
     </section>
@@ -608,7 +611,7 @@
           </div>
           <div class="contact-item">
             <a href="https://instagram.com/jose.carmuega" target="_blank" rel="noopener">@jose.carmuega</a>
-            <span>Instagram · josecarmuega.com</span>
+            <span>Instagram</span>
           </div>
         </div>
 
@@ -628,6 +631,7 @@
     (function () {
       const topbarH = 52;
       const layers = Array.from(document.querySelectorAll('.layer'));
+      let lastWidth = window.innerWidth || 0;
 
       function syncStickyOffsets() {
         const vh = window.innerHeight || 800;
@@ -642,9 +646,23 @@
         });
       }
 
+      function handleWidthChange() {
+        const currentWidth = window.innerWidth || 0;
+        if (currentWidth === lastWidth) return;
+        lastWidth = currentWidth;
+        syncStickyOffsets();
+      }
+
       syncStickyOffsets();
-      window.addEventListener('resize', syncStickyOffsets, { passive: true });
-      window.addEventListener('load', syncStickyOffsets);
+      window.addEventListener('resize', handleWidthChange, { passive: true });
+      window.addEventListener('orientationchange', function () {
+        lastWidth = 0;
+        setTimeout(handleWidthChange, 120);
+      }, { passive: true });
+      window.addEventListener('load', function () {
+        lastWidth = window.innerWidth || 0;
+        syncStickyOffsets();
+      });
 
       if (!('IntersectionObserver' in window)) {
         layers.forEach((el) => el.classList.add('is-visible'));
