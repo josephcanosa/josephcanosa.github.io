@@ -354,10 +354,26 @@
       color: #FFFFFF;
     }
 
-    /* Ajustes exclusivos para mobile: encastre suave por bloques */
+    /* Ajustes exclusivos para mobile: un gesto = una pantalla (mandatory snap) */
     @media (max-width: 768px) {
-      html {
-        scroll-snap-type: y proximity;
+      html,
+      body {
+        height: 100vh;
+        height: 100svh;
+        height: 100dvh;
+        overflow: hidden;
+        overscroll-behavior-y: none;
+      }
+
+      .layers {
+        height: 100vh;
+        height: 100svh;
+        height: 100dvh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        scroll-snap-type: y mandatory;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
         scroll-behavior: smooth;
       }
 
@@ -367,7 +383,7 @@
         min-height: 100vh;
         min-height: 100svh;
         min-height: 100dvh;
-        padding: 64px 24px 64px;
+        padding: 56px 24px 52px;
         scroll-snap-align: start;
         scroll-snap-stop: always;
         box-shadow: none;
@@ -391,8 +407,8 @@
 
       .layer--negro:last-child {
         align-items: flex-end;
-        padding-top: 96px;
-        padding-bottom: 56px;
+        padding-top: 72px;
+        padding-bottom: 52px;
       }
 
       .layer--negro:last-child .layer-inner {
@@ -417,7 +433,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
+      html,
+      .layers {
         scroll-behavior: auto;
         scroll-snap-type: none;
       }
@@ -609,8 +626,10 @@
 
   <script>
     (function () {
+      const layersContainer = document.getElementById('layers');
       const layers = Array.from(document.querySelectorAll('.layer'));
       let lastWidth = window.innerWidth || 0;
+      let io = null;
 
       function syncStickyOffsets() {
         const isMobile = window.innerWidth <= 768;
@@ -630,14 +649,39 @@
         });
       }
 
+      function setupObserver() {
+        if (io) io.disconnect();
+        if (!('IntersectionObserver' in window)) {
+          layers.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+        const isMobile = window.innerWidth <= 768;
+        io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+              }
+            });
+          },
+          {
+            root: isMobile ? layersContainer : null,
+            threshold: 0.14
+          }
+        );
+        layers.forEach((el) => io.observe(el));
+      }
+
       function handleWidthChange() {
         const currentWidth = window.innerWidth || 0;
         if (currentWidth === lastWidth) return;
         lastWidth = currentWidth;
         syncStickyOffsets();
+        setupObserver();
       }
 
       syncStickyOffsets();
+      setupObserver();
       window.addEventListener('resize', handleWidthChange, { passive: true });
       window.addEventListener('orientationchange', function () {
         lastWidth = 0;
@@ -646,25 +690,8 @@
       window.addEventListener('load', function () {
         lastWidth = window.innerWidth || 0;
         syncStickyOffsets();
+        setupObserver();
       });
-
-      if (!('IntersectionObserver' in window)) {
-        layers.forEach((el) => el.classList.add('is-visible'));
-        return;
-      }
-
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-            }
-          });
-        },
-        { threshold: 0.14 }
-      );
-
-      layers.forEach((el) => io.observe(el));
     })();
   </script>
 </body>
